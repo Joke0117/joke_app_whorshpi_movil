@@ -26,3 +26,5 @@ import AVFoundation
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }
+
+class SceneDelegate: FlutterSceneDelegate {}
