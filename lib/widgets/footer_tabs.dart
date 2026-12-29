@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 class FooterTabs extends StatelessWidget {
@@ -20,19 +21,27 @@ class FooterTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bottomPad = MediaQuery.of(context).padding.bottom;
+    // En iOS replica el footer de Instagram: barra de 60 pt y márgenes de 22
+    final isIOS = defaultTargetPlatform == TargetPlatform.iOS;
+    final sideMargin = isIOS ? 22.0 : 24.0;
+    final barHeight = isIOS ? 60.0 : 64.0;
+    final iconSize = isIOS ? 24.0 : 26.0;
+    final tabPadH = isIOS ? 27.0 : 16.0;
+    final tabPadV = isIOS ? 12.0 : 8.0;
+    final tabMarginV = isIOS ? 6.0 : 8.0;
 
     return Container(
       color: Colors.transparent,
       padding: EdgeInsets.only(
-        left: 24,
-        right: 24,
+        left: sideMargin,
+        right: sideMargin,
         // más espacio inferior → lo baja un poco respecto al borde
         bottom: bottomPad > 0 ? bottomPad + 14 : 22,
         top: 10,  // un poco más de espacio superior
       ),
       child: Container(
         // Un poco más grueso: vertical padding de 14 en lugar de 10
-        height: 64,
+        height: barHeight,
         decoration: BoxDecoration(
           color: Colors.white.withOpacity(0.04),
           borderRadius: BorderRadius.circular(40),
@@ -60,8 +69,8 @@ class FooterTabs extends StatelessWidget {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
                 curve: Curves.easeOutCubic,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                margin: const EdgeInsets.symmetric(vertical: 8),
+                padding: EdgeInsets.symmetric(horizontal: tabPadH, vertical: tabPadV),
+                margin: EdgeInsets.symmetric(vertical: tabMarginV),
                 decoration: BoxDecoration(
                   color: isSelected
                       ? Colors.white.withOpacity(0.12)
@@ -72,7 +81,7 @@ class FooterTabs extends StatelessWidget {
                   child: Icon(
                     isSelected ? iconSelected : iconUnselected,
                     color: isSelected ? Colors.white : Colors.white38,
-                    size: 26,
+                    size: iconSize,
                   ),
                 ),
               ),
